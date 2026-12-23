@@ -1,7 +1,5 @@
 # Placement Experience Hub
 
-\# Placement Experience Hub
-
 
 
 A web platform where students share and search real interview
