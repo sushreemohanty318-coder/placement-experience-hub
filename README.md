@@ -1,7 +1,14 @@
 # Placement Experience Hub
 
-\# Placement Experience Hub where students share and search real interview
+\# Placement Experience Hub
+
+
+
+A web platform where students share and search real interview
+
 experiences by company, role and difficulty.
+
+## 
 
 ## Tech stack
 
