@@ -1,7 +1,9 @@
 package com.placementhub.backend.controller;
 
 import com.placementhub.backend.model.Post;
+import com.placementhub.backend.model.PostRequest;
 import com.placementhub.backend.service.PostService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,8 +20,8 @@ public class PostController {
     }
 
     @PostMapping
-    public ResponseEntity<Post> create(@RequestBody Post post) {
-        return ResponseEntity.status(201).body(postService.createPost(post));
+    public ResponseEntity<Post> create(@Valid @RequestBody PostRequest request) {
+        return ResponseEntity.status(201).body(postService.createPost(request));
     }
 
     @GetMapping

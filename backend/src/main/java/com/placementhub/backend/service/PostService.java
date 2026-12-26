@@ -1,6 +1,7 @@
 package com.placementhub.backend.service;
 
 import com.placementhub.backend.model.Post;
+import com.placementhub.backend.model.PostRequest;
 import com.placementhub.backend.repository.PostRepository;
 import org.springframework.stereotype.Service;
 
@@ -15,14 +16,25 @@ public class PostService {
         this.postRepository = postRepository;
     }
 
-    public Post createPost(Post post) {
-        if (post.getExcerpt() == null || post.getExcerpt().isBlank()) {
-            String content = post.getContent();
-            post.setExcerpt(content.substring(0, Math.min(150, content.length())));
+    public Post createPost(PostRequest request) {
+        Post post = new Post();
+        post.setTitle(request.getTitle());
+        post.setContent(request.getContent());
+        post.setCompany(request.getCompany());
+        post.setRole(request.getRole());
+        post.setDifficulty(request.getDifficulty());
+
+        String excerpt = request.getExcerpt();
+        if (excerpt == null || excerpt.isBlank()) {
+            String content = request.getContent();
+            excerpt = content.substring(0, Math.min(150, content.length()));
         }
-        int words = post.getContent().trim().split("\\s+").length;
+        post.setExcerpt(excerpt);
+
+        int words = request.getContent().trim().split("\\s+").length;
         post.setReadTime(Math.max(1, (int) Math.ceil(words / 200.0)));
         post.setPublished(true);
+
         return postRepository.save(post);
     }
 
