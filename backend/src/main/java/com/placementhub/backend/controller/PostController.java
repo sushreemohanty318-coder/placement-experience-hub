@@ -25,7 +25,7 @@ public class PostController {
     }
 
     @GetMapping
-    public List<Post> getAll() {
-        return postService.getAllPosts();
+    public List<Post> getAll(@RequestParam(required = false) String company) {
+        return postService.getPosts(company);
     }
 }

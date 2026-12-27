@@ -38,7 +38,10 @@ public class PostService {
         return postRepository.save(post);
     }
 
-    public List<Post> getAllPosts() {
-        return postRepository.findAll();
+    public List<Post> getPosts(String company) {
+        if (company == null || company.isBlank()) {
+            return postRepository.findAll();
+        }
+        return postRepository.findByCompanyIgnoreCase(company);
     }
 }
