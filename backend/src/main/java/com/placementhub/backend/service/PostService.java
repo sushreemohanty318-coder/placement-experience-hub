@@ -1,5 +1,6 @@
 package com.placementhub.backend.service;
 
+import com.placementhub.backend.exception.PostNotFoundException;
 import com.placementhub.backend.model.Post;
 import com.placementhub.backend.model.PostRequest;
 import com.placementhub.backend.repository.PostRepository;
@@ -43,5 +44,10 @@ public class PostService {
             return postRepository.findAll();
         }
         return postRepository.findByCompanyIgnoreCase(company);
+    }
+
+    public Post getPostById(Long id) {
+        return postRepository.findById(id)
+                .orElseThrow(() -> new PostNotFoundException(id));
     }
 }

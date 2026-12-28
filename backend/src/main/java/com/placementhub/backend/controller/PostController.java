@@ -28,4 +28,9 @@ public class PostController {
     public List<Post> getAll(@RequestParam(required = false) String company) {
         return postService.getPosts(company);
     }
+
+    @GetMapping("/{id}")
+    public Post getById(@PathVariable Long id) {
+        return postService.getPostById(id);
+    }
 }
