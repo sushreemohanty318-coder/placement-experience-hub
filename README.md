@@ -17,6 +17,7 @@ In progress. Backend API for posts is working.
 | POST | /api/posts | Create a post (title and content required) |
 | GET | /api/posts | Get all posts |
 | GET | /api/posts?company=Amazon | Get posts for one company |
+| GET | /api/posts/{id} | Get one post (404 if not found) |
 
 ## How to run
 
