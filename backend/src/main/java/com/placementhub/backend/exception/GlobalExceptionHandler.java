@@ -36,6 +36,11 @@ public class GlobalExceptionHandler {
         return error(HttpStatus.CONFLICT, "Conflict", ex.getMessage());
     }
 
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<Map<String, Object>> handleUnauthorized(InvalidCredentialsException ex) {
+        return error(HttpStatus.UNAUTHORIZED, "Unauthorized", ex.getMessage());
+    }
+
     private ResponseEntity<Map<String, Object>> error(HttpStatus status, String error, String message) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("status", status.value());

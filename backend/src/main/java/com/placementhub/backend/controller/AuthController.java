@@ -1,5 +1,6 @@
 package com.placementhub.backend.controller;
 
+import com.placementhub.backend.model.LoginRequest;
 import com.placementhub.backend.model.RegisterRequest;
 import com.placementhub.backend.model.UserResponse;
 import com.placementhub.backend.service.UserService;
@@ -20,5 +21,10 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
         return ResponseEntity.status(201).body(userService.register(request));
+    }
+
+    @PostMapping("/login")
+    public UserResponse login(@Valid @RequestBody LoginRequest request) {
+        return userService.login(request);
     }
 }

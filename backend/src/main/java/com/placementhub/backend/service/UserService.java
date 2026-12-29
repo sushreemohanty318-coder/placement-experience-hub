@@ -1,6 +1,8 @@
 package com.placementhub.backend.service;
 
 import com.placementhub.backend.exception.EmailAlreadyRegisteredException;
+import com.placementhub.backend.exception.InvalidCredentialsException;
+import com.placementhub.backend.model.LoginRequest;
 import com.placementhub.backend.model.RegisterRequest;
 import com.placementhub.backend.model.User;
 import com.placementhub.backend.model.UserResponse;
@@ -33,5 +35,18 @@ public class UserService {
 
         User saved = userRepository.save(user);
         return new UserResponse(saved.getId(), saved.getName(), saved.getEmail());
+    }
+
+    public UserResponse login(LoginRequest request) {
+        String email = request.getEmail().trim().toLowerCase();
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(InvalidCredentialsException::new);
+
+        if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+            throw new InvalidCredentialsException();
+        }
+
+        return new UserResponse(user.getId(), user.getName(), user.getEmail());
     }
 }
