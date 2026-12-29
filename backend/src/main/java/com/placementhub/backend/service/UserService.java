@@ -1,5 +1,6 @@
 package com.placementhub.backend.service;
 
+import com.placementhub.backend.exception.EmailAlreadyRegisteredException;
 import com.placementhub.backend.model.RegisterRequest;
 import com.placementhub.backend.model.User;
 import com.placementhub.backend.model.UserResponse;
@@ -22,7 +23,7 @@ public class UserService {
         String email = request.getEmail().trim().toLowerCase();
 
         if (userRepository.existsByEmail(email)) {
-            throw new IllegalStateException("Email already registered");
+            throw new EmailAlreadyRegisteredException(email);
         }
 
         User user = new User();
