@@ -18,6 +18,8 @@ In progress. Backend API for posts is working.
 | GET | /api/posts | Get all posts |
 | GET | /api/posts?company=Amazon | Get posts for one company |
 | GET | /api/posts/{id} | Get one post (404 if not found) |
+| POST | /api/auth/register | Register a user (409 if email exists) |
+| POST | /api/auth/login | Log in (401 for wrong email or password) |
 
 ## How to run
 
